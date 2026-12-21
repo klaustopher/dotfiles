@@ -7,8 +7,8 @@
     - "~/.config"
 
 - shell:
-    - command: sudo ln -sf "$(pwd)/system/sudoers.klaustopher.symlink" /etc/sudoers.d/klaustopher && sudo chown root:$(id -gn root) /etc/sudoers.d/klaustopher
-      description: Install sudoers file
+    - command: sudo test ! -L /etc/sudoers.d/klaustopher || sudo rm /etc/sudoers.d/klaustopher
+      description: Remove legacy passwordless sudoers file
       stdout: true
       stderr: true
 
