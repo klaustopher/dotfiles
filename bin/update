@@ -91,6 +91,20 @@ fi
 if has_cmd nvim; then
   section "Updating \ue6ae LazyVim Plugins"
   nvim --headless "+Lazy! sync" +qa
+
+  section "Updating \ue6ae Treesitter Parsers"
+  nvim --headless '+lua require("nvim-treesitter").update():wait(300000)' +qa
+
+  section "Updating \ue6ae Mason Packages"
+  nvim --headless "+Lazy! load mason.nvim" +MasonUpdate '+lua
+    local outdated = {}
+    for _, pkg in ipairs(require("mason-registry").get_installed_packages()) do
+      if pkg:get_installed_version() ~= pkg:get_latest_version() then
+        table.insert(outdated, pkg.name)
+      end
+    end
+    if #outdated > 0 then vim.cmd.MasonInstall({ args = outdated }) end
+  ' +qa
 fi
 
 # ── AI Tooling ───────────────────────────────────────────────────────────────────

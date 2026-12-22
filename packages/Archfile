@@ -26,6 +26,7 @@ pkg sheldon
 # ── Editors ───────────────────────────────────────────────────────────────────
 
 pkg neovim
+pkg tree-sitter-cli
 pkg bat
 pkg fd
 pkg fzf

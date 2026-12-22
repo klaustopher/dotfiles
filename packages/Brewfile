@@ -42,6 +42,7 @@ brew 'terminal-notifier'
 # ── Editors ───────────────────────────────────────────────────────────────────
 
 brew 'neovim'
+brew 'tree-sitter-cli'
 brew 'bat'
 brew 'fd'
 brew 'fzf'
