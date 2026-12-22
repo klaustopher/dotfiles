@@ -12,6 +12,13 @@
       stdout: true
       stderr: true
 
+- ifmacos:
+    - shell:
+        - command: grep -qs '^auth.*pam_tid.so' /etc/pam.d/sudo_local || echo 'auth       sufficient     pam_tid.so' | sudo tee -a /etc/pam.d/sudo_local
+          description: Enable Touch ID for sudo
+          stdout: true
+          stderr: true
+
 - create:
     - ~/.config
     - ~/.config/zed
