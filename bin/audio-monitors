@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Lists connected monitors that support audio, * marks the active one.
+# The names are valid values for MONITOR_NAME in wireplumber/find-samsung-profile.lua
+
+if ! command -v wireplumber >/dev/null; then
+  echo "audio-monitors requires WirePlumber, which is not installed on this system." >&2
+  exit 1
+fi
+
+pw-dump | jq -r '
+  .[]
+  | select(.type == "PipeWire:Interface:Device")
+  | .info.params
+  | [.Route[]?.name] as $active
+  | .EnumRoute[]?
+  | select(.available == "yes")
+  | (.info | index("device.product.name")) as $i
+  | select($i)
+  | "\(if IN(.name; $active[]) then "*" else " " end) \(.info[$i + 1]) (\(.name))"
+'

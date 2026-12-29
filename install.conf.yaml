@@ -37,6 +37,8 @@
 - ifarch:
     - create:
         - "~/.config/VSCodium/User/"
+        - ~/.config/wireplumber/wireplumber.conf.d
+        - ~/.local/share/wireplumber/scripts/device
 
 - ifmacos:
     - install-brew: true
@@ -108,6 +110,8 @@
 - ifarch:
     - link:
         "~/.config/VSCodium/User/settings.json": vs-code/settings.json
+        ~/.config/wireplumber/wireplumber.conf.d/51-samsung-audio.conf: wireplumber/51-samsung-audio.conf
+        ~/.local/share/wireplumber/scripts/device/find-samsung-profile.lua: wireplumber/find-samsung-profile.lua
 
 - shell:
     - command: vs-code/install-extensions.sh
